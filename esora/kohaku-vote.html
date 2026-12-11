@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1b1641">
+  <title>第1回 紅白虹心合戦 | 曲投票</title>
+  <link rel="stylesheet" href="kohaku/kohaku.css">
+  <script src="kohaku/ballot.js" defer></script>
+  <script src="kohaku/vote.js" defer></script>
+</head>
+<body>
+  <main class="kohaku-app" id="kohaku-vote-app">
+    <header class="kohaku-hero">
+      <div class="kohaku-wrap kohaku-hero-inner">
+        <div class="kohaku-heading">
+          <p class="kohaku-brand">笑空虹心 <span>ESORA NICO</span></p>
+          <p class="kohaku-date"><time datetime="2026-12-29">12/29（火）</time> 紅白本戦</p>
+          <h1><span class="kohaku-edition">第1回</span>紅白虹心合戦</h1>
+          <p class="kohaku-lead">みんなの投票で歌う14曲を決めよう！</p>
+        </div>
+        <div class="kohaku-cast">
+          <ul class="kohaku-credits">
+            <li class="kohaku-credit-team">
+              <strong>紅組 マクロス</strong><span class="kohaku-credit-performer">（歌 笑空虹心🌈💞）</span>
+            </li>
+            <li class="kohaku-credit-team">
+              <strong>白組 ガンダム</strong><span class="kohaku-credit-performer">（歌 笑空虹心🌈💞）</span>
+            </li>
+            <li>
+              <strong>総合司会</strong><span class="kohaku-credit-performer">笑空虹心🌈💞</span>
+            </li>
+          </ul>
+          <img class="kohaku-portrait" src="kohaku/nico-rainbow.jpg" width="901" height="1280" alt="ヘッドホンを付けた笑空虹心の全身イラスト" fetchpriority="high" draggable="false">
+        </div>
+      </div>
+    </header>
+
+    <div class="kohaku-wrap kohaku-content">
+      <section aria-labelledby="kohaku-ballot-title">
+        <h2 id="kohaku-ballot-title">聴きたい曲に投票</h2>
+        <p class="kohaku-team-help" id="kohaku-team-help"><strong>どちらかだけでもOK！</strong><br>投票したい方の組をタップしてね🎶</p>
+        <form id="kohaku-ballot">
+          <div class="kohaku-controls">
+            <p class="kohaku-switch-label" id="kohaku-switch-label">投票する組</p>
+            <div class="kohaku-switch" role="group" aria-labelledby="kohaku-switch-label" aria-describedby="kohaku-team-help">
+              <button class="kohaku-team kohaku-team-red" type="button" data-team="red" aria-pressed="true" aria-controls="kohaku-options">
+                <span>紅組</span><span class="kohaku-team-state" aria-hidden="true"><span>曲を見る</span><span>表示中</span></span>
+                <strong>マクロス</strong><small data-count="red">0 / 3</small>
+              </button>
+              <button class="kohaku-team kohaku-team-white" type="button" data-team="white" aria-pressed="false" aria-controls="kohaku-options">
+                <span>白組</span><span class="kohaku-team-state" aria-hidden="true"><span>曲を見る</span><span>表示中</span></span>
+                <strong>ガンダム</strong><small data-count="white">0 / 3</small>
+              </button>
+            </div>
+            <div class="kohaku-submit">
+              <p id="kohaku-feedback" role="status"></p>
+              <button id="kohaku-send" type="submit" disabled>投票する</button>
+            </div>
+          </div>
+          <p class="kohaku-rule">各組3曲まで選べます。紅組・白組の得票上位<strong>7曲ずつ</strong>を本戦で歌います。</p>
+          <p class="kohaku-notice" id="kohaku-notice" role="status">投票の受付状況を確認しています。</p>
+          <details class="kohaku-selected" id="kohaku-selected" hidden>
+            <summary>選んだ曲<span id="kohaku-selected-total"></span></summary>
+            <ul id="kohaku-selected-list"></ul>
+          </details>
+          <h3 class="kohaku-list-heading" id="kohaku-list-heading">紅組マクロスの曲</h3>
+          <div class="kohaku-filter">
+            <label for="kohaku-search">曲名・作品名で探す</label>
+            <input type="search" id="kohaku-search" autocomplete="off">
+            <p id="kohaku-match-count" class="kohaku-count" role="status"></p>
+          </div>
+          <fieldset class="kohaku-options" id="kohaku-options" aria-labelledby="kohaku-list-heading"></fieldset>
+        </form>
+      </section>
+    </div>
+    <footer class="kohaku-footer">笑空虹心 <span>ESORA NICO</span></footer>
+  </main>
+</body>
+</html>
