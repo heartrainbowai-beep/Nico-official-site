@@ -12,6 +12,8 @@ export async function onRequest({ request }) {
   const headers = new Headers({ accept: "application/json" });
   const cookies = (request.headers.get("cookie") || "").split(/;\s*/).filter((value) => cookiePattern.test(value));
   if (cookies.length) headers.set("cookie", cookies.join("; "));
+  const receipt = request.headers.get("x-kohaku-receipt") || "";
+  if (/^[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(receipt)) headers.set("x-kohaku-receipt", receipt);
   const init = { method: request.method, headers, redirect: "manual" };
 
   try {

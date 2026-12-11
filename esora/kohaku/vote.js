@@ -18,6 +18,9 @@
   let sending = false;
   let hasBallot = false;
   let round = "preview";
+  let receipt = "";
+  const receiptStorage = "esora-kohaku-2026-ballot";
+  const receiptPattern = /^[a-f0-9-]{36}\.[a-f0-9]{64}$/;
 
   const clean = (text) => text.normalize("NFKC").toLowerCase().replace(/[\s・~]/g, "");
   const dateText = (value) => new Intl.DateTimeFormat("ja-JP", {
@@ -76,6 +79,29 @@
     showSelection();
   }
 
+  async function votingStatus() {
+    const response = await fetch("api/kohaku-vote", {
+      credentials: "same-origin", headers: receipt ? { "x-kohaku-receipt": receipt } : {},
+    });
+    if (!response.ok) throw new Error("Voting status unavailable");
+    return response.json();
+  }
+
+  function saveReceipt(nextReceipt) {
+    if (!receiptPattern.test(nextReceipt || "")) return;
+    receipt = nextReceipt;
+    try { localStorage.setItem(receiptStorage, receipt); } catch { /* Keep the receipt in this page when storage is blocked. */ }
+  }
+
+  function submitSelection() {
+    const headers = { "content-type": "application/json", "x-kohaku-round": round };
+    if (receipt) headers["x-kohaku-receipt"] = receipt;
+    return fetch("api/kohaku-vote", {
+      method: "POST", credentials: "same-origin", headers,
+      body: JSON.stringify({ red: [...selected.red], white: [...selected.white] }),
+    });
+  }
+
   options.addEventListener("change", (event) => {
     const checkbox = event.target;
     if (checkbox.type !== "checkbox" || !canVote || sending) return;
@@ -111,15 +137,19 @@
     feedback.textContent = "";
     showSelection();
     try {
-      const response = await fetch("api/kohaku-vote", {
-        method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-kohaku-round": round },
-        body: JSON.stringify({ red: [...selected.red], white: [...selected.white] }),
-      });
+      let response = await submitSelection();
+      if (response.status === 428) {
+        const status = await votingStatus();
+        if (status.phase === "open" && status.round === round && receiptPattern.test(status.ballotReceipt || "")) {
+          saveReceipt(status.ballotReceipt);
+          response = await submitSelection();
+        }
+      }
       if (response.status === 409) {
         canVote = false;
         feedback.textContent = "受付状況が変わりました。票は送信していません。ページを開き直してください。";
       } else if (response.status === 428) {
-        feedback.textContent = "投票にはCookieが必要です。このサイトのCookieを許可してから開き直してください。";
+        feedback.textContent = "投票の受付を確認できませんでした。ページを開き直してお試しください。";
       } else if (!response.ok) {
         throw new Error("Vote not accepted");
       } else {
@@ -142,10 +172,13 @@
     notice.textContent = "未公開の見本です。ここで選んだ曲は本番の票には入りません。";
     return;
   }
-  fetch("api/kohaku-vote", { credentials: "same-origin" }).then(async (response) => {
-    if (!response.ok) throw new Error("Voting status unavailable");
-    const status = await response.json();
+  try {
+    const saved = localStorage.getItem(receiptStorage);
+    if (receiptPattern.test(saved || "")) receipt = saved;
+  } catch { /* This browser may block persistent storage. */ }
+  votingStatus().then((status) => {
     round = status.round || "preview";
+    saveReceipt(status.ballotReceipt);
     canVote = status.phase === "open";
     if (status.vote) {
       for (const key of teamKeys) selected[key] = new Set(status.vote[key]);
