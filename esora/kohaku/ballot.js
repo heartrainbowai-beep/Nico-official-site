@@ -51,6 +51,7 @@ const kohakuBallot = {
           ["walkure-attack", "Walkure Attack!"],
           ["walkure-akiramenai", "ワルキューレはあきらめない"],
           ["walkure-uragiranai", "ワルキューレは裏切らない"],
+          ["walkure-tomaranai", "ワルキューレがとまらない"],
           ["walkure-birthday", "ワルキューレのバースデイソング"],
         ]],
       ],
