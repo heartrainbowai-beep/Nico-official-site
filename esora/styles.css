@@ -4112,6 +4112,10 @@ body {
   justify-items: start;
 }
 
+.past-event-card + .past-event-card {
+  margin-top: .85rem;
+}
+
 .past-event-status {
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
