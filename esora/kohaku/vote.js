@@ -181,8 +181,17 @@
     saveReceipt(status.ballotReceipt);
     canVote = status.phase === "open";
     if (status.vote) {
-      for (const key of teamKeys) selected[key] = new Set(status.vote[key]);
+      let removedSelection = false;
+      for (const key of teamKeys) {
+        const available = new Set(songs[key].map(({ id }) => id));
+        const previous = status.vote[key];
+        selected[key] = new Set(previous.filter((id) => available.has(id)));
+        removedSelection ||= selected[key].size < previous.length;
+      }
       hasBallot = true;
+      if (canVote && removedSelection) {
+        feedback.textContent = "一部の曲が投票候補から外れました。他の曲への票はそのままです。別の曲を選んで投票内容を更新できます。";
+      }
     }
     notice.textContent = canVote ? `受付は${dateText(status.endAt)}まで（日本時間）。同じブラウザで投票し直すと前の票が更新されます。`
       : status.phase === "upcoming" ? `受付開始は${dateText(status.startAt)}です（日本時間）。`

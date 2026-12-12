@@ -7,7 +7,6 @@ const kohakuBallot = {
       series: "マクロス",
       groups: [
         ["超時空要塞マクロス", [
-          ["ai-oboete", "愛・おぼえていますか", "飯島真理 / ワルキューレ / 40th Anniversary DeCulture Edition"],
           ["tenshi-enogu", "天使の絵の具"],
         ]],
         ["マクロスF", [
@@ -61,7 +60,6 @@ const kohakuBallot = {
       series: "ガンダム",
       groups: [
         ["機動戦士ガンダム・Ζ・ZZ・F91", [
-          ["tobe-gundam", "翔べ! ガンダム"],
           ["mizu-hoshi", "水の星へ愛をこめて"],
           ["anime-janai", "アニメじゃない~夢を忘れた古い地球人よ~"],
           ["silent-voice", "サイレント・ヴォイス"],
