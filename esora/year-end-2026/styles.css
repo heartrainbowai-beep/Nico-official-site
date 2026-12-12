@@ -85,13 +85,16 @@ nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2
 .rule h3 { margin-bottom: .5rem; font-size: 1.38rem; }
 .rule h3 strong { color: var(--gold); }
 .rule > div > p { color: var(--muted); }
+.score-breakdown { margin-block: .35rem .6rem; padding-inline-start: 1.3rem; color: var(--ink); }
+.score-breakdown li::marker { color: var(--aqua); }
 .qualification { margin-top: .7rem; }
 .qualification strong { color: var(--aqua); }
-.blocks { margin-top: .75rem; }
-.blocks > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15rem .8rem; padding: .55rem .7rem; border-block-end: 1px solid var(--line); }
+.blocks-caption { margin-top: .85rem; font-size: .875rem; font-weight: 800; }
+.blocks { margin-top: .3rem; }
+.blocks > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .55rem .7rem; border-block-end: 1px solid var(--line); }
 .blocks dt { color: #fbecf3; font-weight: 750; }
-.blocks dt span { display: inline-block; font-size: .875rem; color: var(--rose); margin-inline-start: .45rem; }
-.blocks dd { white-space: nowrap; font-weight: 700; }
+.blocks dt span { display: block; margin-top: .15rem; color: var(--rose); font-size: .875rem; line-height: 1.4; }
+.blocks dd { white-space: nowrap; text-align: right; font-weight: 700; }
 .blocks strong { font-size: 1.3rem; padding-inline: .12rem; }
 .nico-block { background: #3c285d; }
 .final-rule h3 { color: var(--gold); }
@@ -216,6 +219,7 @@ nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2
   .hero-portrait { top: 9.85rem; }
   .hero-actions .button { padding-inline: .65rem; }
   .period { font-size: 1.3rem; }
+  .rule h3 { font-size: 1.1rem; }
   .announcement-lines { margin-inline: -.65rem; font-size: .75rem; }
   .message-closing { font-size: 1.125rem; }
 }
