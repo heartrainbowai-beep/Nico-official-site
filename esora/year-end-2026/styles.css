@@ -103,7 +103,9 @@ nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2
 .message-support h3 { margin-bottom: .5rem; color: var(--aqua); font-size: 1.12rem; text-wrap: balance; }
 .message-sources { margin-top: .65rem; font-size: .8125rem; }
 .message-sources a { text-underline-offset: .2em; }
-.message-closing { color: var(--gold); font-size: 1.13rem; }
+.message-closing { color: #ffd3ed; font-size: 1.25rem; line-height: 1.45; }
+.message-closing span { display: block; text-shadow: 0 0 .5rem #ff7fc5b8, 0 0 1rem #ff7fc574; }
+.message-closing span + span { margin-top: .2rem; color: #c4fbff; text-shadow: 0 0 .5rem #5ee1ffb8, 0 0 1rem #5ee1ff74; }
 
 .broadcast { background: #17263f; border-block-start: 1px solid #597394; }
 .broadcast-period { color: var(--aqua); font-weight: 800; margin-top: .45rem; }
@@ -215,6 +217,7 @@ nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2
   .hero-actions .button { padding-inline: .65rem; }
   .period { font-size: 1.3rem; }
   .announcement-lines { margin-inline: -.65rem; font-size: .75rem; }
+  .message-closing { font-size: 1.125rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
