@@ -83,13 +83,14 @@ body.events-body .gift-boost-page {
   text-decoration: none;
 }
 
-.gift-boost-actions .gift-boost-link {
+.gift-boost-page .gift-boost-link {
   color: #a6f5ff;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
-.gift-boost-actions a:focus-visible {
+.gift-boost-actions a:focus-visible,
+.gift-boost-reward-link:focus-visible {
   outline: 2px solid #fff6fb;
   outline-offset: 3px;
 }
@@ -121,6 +122,14 @@ body.events-body .gift-boost-page {
 
 .gift-boost-rewards dd {
   margin: 0.2rem 0 0;
+}
+
+.gift-boost-reward-link {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  font-weight: 800;
 }
 
 .gift-boost-poster {
