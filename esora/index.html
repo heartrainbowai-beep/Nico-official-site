@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>笑空虹心 / Esora Nico 公式サイト</title>
   <meta name="description" content="笑空虹心の公式サイト｜イベント情報・配信・特典のご案内">
-  <link rel="stylesheet" href="styles.css?v=20261219-home-events">
+  <link rel="stylesheet" href="styles.css?v=20261219-home-event-cards">
 </head>
 <body oncontextmenu="return false">
   <header class="site-header">
@@ -44,33 +44,43 @@
           </video>
           <span class="protect-overlay" aria-hidden="true"></span>
         </div>
-        <div class="event-info-strip" aria-labelledby="top-event-title">
-          <div class="event-info-head">
-            <span>Event</span>
-            <strong id="top-event-title">イベント情報</strong>
-          </div>
-          <div class="event-info-links event-info-links-single">
-            <a class="event-info-card event-info-card-feature" href="https://nico-year-end-2026-owner-preview.heart-rainbow-ai.chatgpt.site/">
-              <span class="event-info-place">オシアイ × ColorSing</span>
-              <strong>年末の事務所イベント</strong>
-              <small><time datetime="2026-12-30">12月30日（水）</time>まで</small>
-              <span class="event-detail-label">年末イベントの詳細を見る</span>
-            </a>
-            <article class="event-info-card event-info-gift-boost" aria-labelledby="home-gift-boost-title">
-              <img src="assets/events/gift-boost-3.jpg" width="1024" height="1280" alt="虹心チームの目標は3位以上。オシアイ団体戦の告知画像" decoding="async" draggable="false">
-              <div class="event-info-gift-copy">
-                <span class="event-info-place">オシアイ団体戦</span>
-                <strong id="home-gift-boost-title">第3回 ギフトブースト<wbr>カードバトル</strong>
-                <small>
-                  <span data-gift-boost-status></span>
-                  <time datetime="2026-12-23T18:59:00+09:00">12月23日（水）18:59</time>まで
-                </small>
-                <a class="event-detail-label" href="/gb">イベント詳細を見る</a>
-                <a class="event-info-reward-link" href="/oshi">特典アイコン受け取り</a>
+        <section class="home-events" aria-labelledby="top-event-title">
+          <h2 id="top-event-title">イベント情報</h2>
+          <article class="home-event" aria-labelledby="home-year-end-title">
+            <div class="home-event-meta">
+              <span>オシアイ × ColorSing</span>
+              <span class="home-event-status" data-home-event-status hidden></span>
+            </div>
+            <h3 id="home-year-end-title">年末の事務所イベント</h3>
+            <p class="home-event-period">
+              <span><time datetime="2026-12-15T00:00:00+09:00">12月15日（火）</time> 〜</span>
+              <time datetime="2026-12-30T23:59:00+09:00">12月30日（水）</time>
+            </p>
+            <div class="home-event-actions">
+              <a class="home-event-detail" href="/esora/e" aria-label="年末の事務所イベントの詳細を見る">詳細を見る</a>
+            </div>
+          </article>
+          <article class="home-event home-event-gift" aria-labelledby="home-gift-boost-title">
+            <div class="home-event-meta">
+              <span>オシアイ団体戦・第3回</span>
+              <span class="home-event-status" data-home-event-status hidden></span>
+            </div>
+            <div class="home-event-summary">
+              <div>
+                <h3 id="home-gift-boost-title">ギフトブースト<wbr>カードバトル</h3>
+                <p class="home-event-period">
+                  <span><time datetime="2026-12-16T19:00:00+09:00">12月16日（水）19:00</time> 〜</span>
+                  <time datetime="2026-12-23T18:59:00+09:00">12月23日（水）18:59</time>
+                </p>
               </div>
-            </article>
-          </div>
-        </div>
+              <img src="assets/events/gift-boost-3.jpg" width="1024" height="1280" alt="オシアイ団体戦の告知画像。虹心チームの目標は3位以上。" decoding="async" draggable="false">
+            </div>
+            <div class="home-event-actions">
+              <a class="home-event-detail" href="/gb" aria-label="ギフトブーストカードバトルの詳細を見る">詳細を見る</a>
+              <a class="home-event-reward" href="/oshi" aria-label="ギフトブーストの特典アイコンを受け取る">アイコン受け取り</a>
+            </div>
+          </article>
+        </section>
         <p class="lead">歌うことが好き<br>笑うことも楽しいことも大好き</p>
         <p class="lead lead-detail">
           <span class="emotion-list" aria-label="喜び 悲しみ 楽しさ 嬉しさ 切なさ 寂しさ ときめき">
@@ -167,9 +177,14 @@
 
   <script src="script.js"></script>
   <script>
-    const giftBoostStatus = document.querySelector("[data-gift-boost-status]");
-    const giftBoostEnds = Date.parse(giftBoostStatus.nextElementSibling.dateTime);
-    giftBoostStatus.textContent = Date.now() <= giftBoostEnds ? "開催中：" : "開催終了：";
+    for (const card of document.querySelectorAll(".home-event")) {
+      const status = card.querySelector("[data-home-event-status]");
+      const [starts, ends] = card.querySelectorAll(".home-event-period time");
+      const now = Date.now();
+      status.textContent = now < Date.parse(starts.dateTime) ? "開催前" :
+        now > Date.parse(ends.dateTime) ? "開催終了" : "開催中";
+      status.hidden = false;
+    }
   </script>
 </body>
 </html>
