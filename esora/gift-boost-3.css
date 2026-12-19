@@ -1,0 +1,138 @@
+body.events-body .gift-boost-page {
+  width: min(100%, 48rem);
+  padding-inline: 1rem;
+  color: #fff6fb;
+}
+
+.gift-boost-page :is(.gift-boost-intro, .gift-boost-section) {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #77618e;
+}
+
+.gift-boost-page .gift-boost-intro {
+  text-align: center;
+}
+
+.gift-boost-intro h1 {
+  font-size: 2.5rem;
+  letter-spacing: 0;
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.gift-boost-dates,
+.gift-boost-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+}
+
+.events-body .gift-boost-intro .gift-boost-dates {
+  margin: 0.85rem auto 0;
+  color: #a6f5ff !important;
+  font-weight: 800;
+}
+
+.gift-boost-dates time {
+  white-space: nowrap;
+}
+
+.events-body .gift-boost-intro .gift-boost-goal {
+  margin: 0.8rem 0 0;
+  color: #ffe1a0 !important;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.gift-boost-goal strong {
+  display: block;
+  color: #fff3ce;
+  font-size: 2.85rem;
+  line-height: 1.2;
+  text-shadow: 0 0 8px #e963a2, 0 0 20px #bb4388;
+}
+
+.events-body .gift-boost-intro .gift-boost-message {
+  margin: 0.55rem 0 0;
+  color: #fff6fb !important;
+}
+
+.gift-boost-actions {
+  margin-top: 1rem;
+  gap: 0.5rem 0.85rem;
+}
+
+.gift-boost-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.gift-boost-actions .gift-boost-cta {
+  background: #ff9bc8;
+  color: #291731;
+  box-shadow: 0 0 14px #b84485;
+  text-decoration: none;
+}
+
+.gift-boost-actions .gift-boost-link {
+  color: #a6f5ff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.gift-boost-actions a:focus-visible {
+  outline: 2px solid #fff6fb;
+  outline-offset: 3px;
+}
+
+.gift-boost-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  color: #fff6fb;
+}
+
+.gift-boost-section p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.gift-boost-rewards {
+  margin: 0 0 1.25rem;
+}
+
+.gift-boost-rewards > div {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #77618e;
+}
+
+.gift-boost-rewards dt {
+  color: #ffe1a0;
+  font-weight: 800;
+}
+
+.gift-boost-rewards dd {
+  margin: 0.2rem 0 0;
+}
+
+.gift-boost-poster {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+@media (max-width: 40rem) {
+  .gift-boost-intro h1 {
+    font-size: 1.85rem;
+  }
+}
