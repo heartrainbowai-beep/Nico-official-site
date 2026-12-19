@@ -3816,6 +3816,54 @@ body {
     linear-gradient(135deg, rgba(255, 121, 190, 0.62), rgba(255, 232, 128, 0.36), rgba(110, 229, 255, 0.44));
 }
 
+.event-info-gift-boost {
+  grid-template-columns: minmax(4.2rem, 34%) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  background: #3c234a;
+  border-color: #ffb0c7;
+}
+
+.event-info-gift-boost img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.event-info-gift-copy {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+}
+
+.event-info-gift-copy strong {
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.event-info-gift-copy time {
+  white-space: nowrap;
+}
+
+.event-info-gift-copy .event-detail-label,
+.event-info-reward-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+}
+
+.event-info-reward-link {
+  color: #ffe0a4;
+  font-size: 0.85rem;
+  font-weight: 850;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .event-detail-label {
   width: fit-content;
   margin: 0.1rem auto 0;
